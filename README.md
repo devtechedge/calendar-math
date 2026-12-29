@@ -1,10 +1,29 @@
 # calendar-math
 
+[![Environments Hub](https://img.shields.io/badge/Environments%20Hub-devtechedge%2Fcalendar--math-6C5CE7)](https://app.primeintellect.ai/dashboard/environments/devtechedge/calendar-math)
+[![CI](https://github.com/devtechedge/calendar-math/actions/workflows/ci.yml/badge.svg)](https://github.com/devtechedge/calendar-math/actions/workflows/ci.yml)
+[![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)](pyproject.toml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green)](LICENSE)
+
 Single-turn **calendar arithmetic** for RLVR / evals on the [Prime Intellect Environments Hub](https://app.primeintellect.ai/dashboard/environments).
 
-Hub: [devtechedge/calendar-math](https://app.primeintellect.ai/dashboard/environments/devtechedge/calendar-math) · Source: [github.com/devtechedge/calendar-math](https://github.com/devtechedge/calendar-math)
-
 The model is given one of three question types, reasons, and puts a final answer in `<answer>` tags. The grader is pure `datetime` - no LLM-as-judge, no fuzzy string matching on the main reward.
+
+## Live on the Hub
+
+**https://app.primeintellect.ai/dashboard/environments/devtechedge/calendar-math**
+
+> **Status:** Published on the Prime Intellect Environments Hub at `0.1.3`. The page lists the package files, README and install command; run the environment with `verifiers` or `vf-eval` using the steps below.
+
+## Screenshots
+
+| Hub overview | Reward and eval tables |
+| --- | --- |
+| ![Hub overview](docs/screenshots/01-hub-overview.png) | ![Reward and eval tables](docs/screenshots/02-hub-readme.png) |
+
+| Mobile Hub view |
+| --- |
+| ![Mobile Hub view](docs/screenshots/03-hub-mobile.png) |
 
 | Task | Example prompt | Gold answer |
 | --- | --- | --- |
@@ -84,7 +103,7 @@ uv run vf-eval calendar-math -n 20
 uv run vf-eval calendar-math -a '{"task": "weekday", "num_eval_examples": 40}'
 ```
 
-Requires `verifiers>=0.1.14`. Dataset rows use `task_type` (not `task`): current verifiers treat `info["task"]` as a nested rollout payload.
+Requires `verifiers>=0.3.1,<0.4`. Dataset rows use `task_type` (not `task`): current verifiers treat `info["task"]` as a nested rollout payload.
 
 ## Gold solution
 
